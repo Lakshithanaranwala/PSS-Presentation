@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+@theme {
+  /* ── Colours ── */
+  --color-bg:     #0A0D0B;
+  --color-card:   #111614;
+  --color-border: #1F2A24;
+  --color-green:  #36C659;
+  --color-lime:   #C9D944;
+  --color-text:   #F8FAFC;
+  --color-text-2: #AAB8C8;
+  --color-muted:  #7F90A3;
+
+  /* ── Typography ── */
+  --font-display: "Anton", sans-serif;
+  --font-body:    "DM Sans", sans-serif;
+}
+
+/* ── Custom utilities ── */
+
+@utility bg-hero-gradient {
+  background: linear-gradient(135deg, #36C659, #C9D944);
+}
+
+@utility text-gradient {
+  background: linear-gradient(to right, #36C659, #C9D944);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+}

@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm create:*)",
+      "Bash(rm -rf \"/Users/lakshithanaranwala/Documents/PSS-Presentation/tmp\")",
+      "Read(//private/tmp/**)",
+      "Bash(cp -r /tmp/pss-scaffold/. \"/Users/lakshithanaranwala/Documents/PSS-Presentation/\")",
+      "Bash(rm -rf /tmp/pss-scaffold)",
+      "Bash(cd \"/Users/lakshithanaranwala/Documents/PSS-Presentation\" && npm install && npm install tailwindcss @tailwindcss/vite motion @fontsource/anton @fontsource/dm-sans clsx 2>&1 | tail -5)",
+      "Bash(cd \"/Users/lakshithanaranwala/Documents/PSS-Presentation\" && npx tsc --noEmit 2>&1)",
+      "Bash(cd \"/Users/lakshithanaranwala/Documents/PSS-Presentation\" && npm run build 2>&1 | tail -15)",
+      "Bash(cd \"/Users/lakshithanaranwala/Documents/PSS-Presentation\" && npm run dev 2>&1)",
+      "Bash(cd \"/Users/lakshithanaranwala/Documents/PSS-Presentation\" && npm run build 2>&1 | tail -8)",
+      "Bash(npm install:*)",
+      "Bash(npx tsc:*)",
+      "Bash(npm run:*)"
+    ]
+  }
+}
