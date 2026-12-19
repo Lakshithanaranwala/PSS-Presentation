@@ -35,12 +35,24 @@ const COLS = '290px repeat(3, 1fr)'
 const ROW_H = 148
 
 // ── Rotating gradient border for Target row ───────────────────────────────
+// Delay: last row activates at 850+360ms, count-up lasts 1200ms → ~2410ms total
+const SPIN_DELAY = 2410
+
 function SpinBorder({ children }: { children: React.ReactNode }) {
   return (
     <div style={{ position: 'relative', borderRadius: 20, padding: 1.5, overflow: 'hidden' }}>
-      {/* Spinning conic gradient */}
-      <style>{`@keyframes s06spin{to{transform:rotate(360deg)}}.s06spin{animation:s06spin 3s linear infinite}`}</style>
-      <div className="s06spin" style={{
+      <style>{`
+        @keyframes s06rotate { from { transform: rotate(315deg); } to { transform: rotate(675deg); } }
+        @keyframes s06appear { from { opacity: 0; } to { opacity: 1; } }
+        .s06border {
+          opacity: 0;
+          animation:
+            s06rotate 6s linear ${SPIN_DELAY}ms infinite,
+            s06appear 0.6s ease-out ${SPIN_DELAY}ms forwards;
+        }
+      `}</style>
+      {/* Spinning conic gradient — hidden until count-up finishes */}
+      <div className="s06border" style={{
         position: 'absolute', inset: -100,
         background: 'conic-gradient(from 0deg,#36C659 0%,#C9D944 25%,#36C659 50%,#C9D944 75%,#36C659 100%)',
       }} />
@@ -94,8 +106,8 @@ export default function Slide06Numbers({ isActive }: SlideProps) {
       <motion.h2
         style={{
           position: 'absolute', left: 160, top: 114,
-          fontFamily: '"Anton",sans-serif', fontSize: 44,
-          textTransform: 'uppercase', letterSpacing: '0.02em', color: '#F8FAFC', margin: 0,
+          fontFamily: '"inter",sans-serif', fontSize: 54, fontWeight: 600, lineHeight: 1.15,
+          textTransform: 'uppercase', letterSpacing: '0.00em', color: '#F8FAFC', margin: 0,
         }}
         initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, ease, delay: 0.82 }}>
@@ -112,7 +124,7 @@ export default function Slide06Numbers({ isActive }: SlideProps) {
           transition={{ duration: 0.4, delay: 0.88 }}>
           {/* Scenario label */}
           <div style={{
-            fontFamily: '"DM Sans",sans-serif', fontSize: 12, fontWeight: 600,
+            fontFamily: '"DM Sans",sans-serif', fontSize: 16, fontWeight: 600,
             textTransform: 'uppercase', letterSpacing: '0.16em', color: '#7F90A3',
             display: 'flex', alignItems: 'flex-end',
           }}>

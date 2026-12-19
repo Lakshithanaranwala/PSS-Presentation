@@ -62,8 +62,9 @@ export default function Slide05Market(_: SlideProps) {
         transition={{ duration: 0.45, ease, delay: 0.75 }}>
         <Eyebrow className="text-center">{slide05.eyebrow}</Eyebrow>
         <h2 style={{
-          fontFamily: '"Anton",sans-serif', fontSize: 56, textTransform: 'uppercase',
-          letterSpacing: '0.02em', color: '#F8FAFC', margin: 0, lineHeight: 1.0,
+          fontFamily: '"inter",sans-serif', fontSize: 64, textTransform: 'uppercase',
+          fontWeight: 600, 
+          letterSpacing: '0.00em', color: '#F8FAFC', margin: 0, lineHeight: 1.0,
         }}>
           {slide05.headline}
         </h2>
@@ -204,7 +205,7 @@ export default function Slide05Market(_: SlideProps) {
                     style={{  opacity: 0.5 }}
                   />
                   {/* USA label */}
-                  <text x={135} y={96} fontSize={11} fill="#7F90A3" fontFamily='"DM Sans",sans-serif' textAnchor="middle">United States</text>
+                  
                 </svg>
               </div>
             </div>

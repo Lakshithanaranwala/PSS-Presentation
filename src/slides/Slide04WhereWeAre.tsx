@@ -147,8 +147,9 @@ export default function Slide04WhereWeAre({ isActive }: SlideProps) {
       <motion.h2
         style={{
           position: 'absolute', left: 100, top: 126,
-          fontFamily: '"Anton",sans-serif', fontSize: 48,
-          textTransform: 'uppercase', letterSpacing: '0.02em',
+          fontFamily: '"inter",sans-serif', fontSize: 64, fontWeight: 600,
+          lineHeight: 1.15,
+          textTransform: 'uppercase', letterSpacing: '0.01em',
           color: '#F8FAFC', margin: 0,
         }}
         initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }}
@@ -160,7 +161,7 @@ export default function Slide04WhereWeAre({ isActive }: SlideProps) {
       {/* ── Laptop frame ───────────────────────────────────────────────── */}
       <motion.div
         style={{
-          position: 'absolute', left: 80, top: 215, width: 820,
+          position: 'absolute', left: 80, top: 235, width: 820,
           transformPerspective: 1400, transformOrigin: 'bottom center',
         }}
         initial={shouldReduce ? { opacity: 0 } : { rotateX: 12, y: 60, opacity: 0 }}
@@ -207,7 +208,7 @@ export default function Slide04WhereWeAre({ isActive }: SlideProps) {
 
       {/* ── Phone frame ────────────────────────────────────────────────── */}
       <motion.div
-        style={{ position: 'absolute', left: 862, top: 308, width: 190, zIndex: 2 }}
+        style={{ position: 'absolute', left: 862, top: 328, width: 190, zIndex: 2 }}
         initial={shouldReduce ? { opacity: 0 } : { x: 110, rotate: 6, opacity: 0 }}
         animate={{ x: 0, rotate: 0, opacity: 1 }}
         transition={{ type: 'spring', stiffness: 130, damping: 22, delay: 1.0 }}

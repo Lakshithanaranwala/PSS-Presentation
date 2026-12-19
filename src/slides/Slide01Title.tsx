@@ -66,7 +66,8 @@ export default function Slide01Title(_: SlideProps) {
       }}>
         {/* Headline: per-word clip-path reveal */}
         <h1 style={{
-          fontFamily: '"Anton", sans-serif',
+          fontFamily: '"inter", sans-serif',
+          fontWeight: 800,
           fontSize: 90,
           lineHeight: 1.0,
           textTransform: 'uppercase',

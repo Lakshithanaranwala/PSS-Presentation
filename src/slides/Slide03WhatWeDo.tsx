@@ -60,9 +60,10 @@ export default function Slide03WhatWeDo(_: SlideProps) {
         initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.55, ease, delay: 0.82 }}>
         <div style={{
-          fontFamily: '"Anton", sans-serif',
-          fontSize: 82,
-          lineHeight: 1.05,
+          fontFamily: '"inter", sans-serif',
+          fontSize: 64,
+          fontWeight: 600,
+          lineHeight: 1.15,
           textTransform: 'uppercase',
           letterSpacing: '0.01em',
           color: '#F8FAFC',
@@ -143,8 +144,9 @@ export default function Slide03WhatWeDo(_: SlideProps) {
 
                 {/* Sport name */}
                 <p style={{
-                  fontFamily: '"Anton", sans-serif', fontSize: 36,
-                  textTransform: 'uppercase', letterSpacing: '0.03em',
+                  fontFamily: '"inter", sans-serif', fontSize: 36,
+                  textTransform: 'uppercase', letterSpacing: '0.00em',
+                  fontWeight: 600,
                   color: '#F8FAFC', margin: 0, lineHeight: 1.0,
                 }}>
                   {card.sport}
@@ -159,7 +161,7 @@ export default function Slide03WhatWeDo(_: SlideProps) {
                       borderRadius: 999,
                       border: '1px solid #1F2A24',
                       fontFamily: '"DM Sans", sans-serif',
-                      fontSize: 12, fontWeight: 600,
+                      fontSize: 16, fontWeight: 600,
                       letterSpacing: '0.08em',
                       textTransform: 'uppercase',
                       color: '#7F90A3',

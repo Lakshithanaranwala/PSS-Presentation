@@ -21,8 +21,9 @@ export default function Slide07Team(_: SlideProps) {
       <motion.h2
         style={{
           position: 'absolute', left: 160, top: 114,
-          fontFamily: '"Anton",sans-serif', fontSize: 44,
+          fontFamily: '"inter",sans-serif', fontSize: 48, fontWeight: 600, lineHeight: 1.15,
           textTransform: 'uppercase', letterSpacing: '0.02em', color: '#F8FAFC', margin: 0,
+          
         }}
         initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, ease, delay: 0.82 }}>
@@ -31,7 +32,7 @@ export default function Slide07Team(_: SlideProps) {
 
       {/* ── Team cards ────────────────────────────────────────────────────── */}
       <div style={{
-        position: 'absolute', left: 160, right: 160, top: 196,
+        position: 'absolute', left: 160, right: 160, top: 226,
         display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 24,
         height: 530,
       }}>
@@ -75,20 +76,20 @@ export default function Slide07Team(_: SlideProps) {
               {/* Info */}
               <div style={{ display: 'flex', flexDirection: 'column', gap: 8, flex: 1 }}>
                 <span style={{
-                  fontFamily: '"Anton",sans-serif', fontSize: 26,
-                  textTransform: 'uppercase', letterSpacing: '0.02em', color: '#F8FAFC', lineHeight: 1.1,
+                  fontFamily: '"inter",sans-serif', fontSize: 26, fontWeight: 600,
+                  textTransform: 'uppercase', letterSpacing: '0.00em', color: '#F8FAFC', lineHeight: 1.1,
                 }}>
                   {member.name}
                 </span>
                 <span style={{
-                  fontFamily: '"DM Sans",sans-serif', fontSize: 12, fontWeight: 600,
+                  fontFamily: '"DM Sans",sans-serif', fontSize: 16, fontWeight: 600,
                   textTransform: 'uppercase', letterSpacing: '0.16em', color: '#36C659',
                   marginBottom: 8,
                 }}>
                   {member.role}
                 </span>
                 <p style={{
-                  fontFamily: '"DM Sans",sans-serif', fontSize: 17, color: '#AAB8C8',
+                  fontFamily: '"DM Sans",sans-serif', fontSize: 24, color: '#b6bbc1ff',
                   margin: 0, lineHeight: 1.55,
                 }}>
                   {member.bio}

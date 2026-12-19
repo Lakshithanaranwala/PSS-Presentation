@@ -10,7 +10,7 @@ export function Eyebrow({ children, className }: EyebrowProps) {
   return (
     <p
       className={clsx(
-        'font-body text-[14px] font-medium uppercase tracking-[0.2em] text-green',
+        'font-body text-[16px] font-medium uppercase tracking-[0.2em] text-green',
         className,
       )}
     >

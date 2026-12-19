@@ -157,7 +157,7 @@ export default function Slide09Closing({ isActive }: SlideProps) {
           transition={{ duration: 0.1, delay: 0.65 }}>
           <motion.h2
             style={{
-              fontFamily: '"Anton",sans-serif', fontSize: 100,
+              fontFamily: '"inter",sans-serif', fontSize: 100,fontWeight: 800,
               textTransform: 'uppercase', letterSpacing: '0.02em',
               color: '#F8FAFC', margin: 0, lineHeight: 1.0,
               textAlign: 'center',
@@ -177,8 +177,8 @@ export default function Slide09Closing({ isActive }: SlideProps) {
           <motion.h2
             className="s09shimmer"
             style={{
-              fontFamily: '"Anton",sans-serif', fontSize: 100,
-              textTransform: 'uppercase', letterSpacing: '0.02em',
+              fontFamily: '"inter",sans-serif', fontSize: 100, fontWeight: 800,
+              textTransform: 'uppercase', letterSpacing: '0.00em',
               margin: 0, lineHeight: 1.0, textAlign: 'center',
             }}
             initial={{ scale: 1.15, filter: 'blur(8px)', opacity: 0 }}

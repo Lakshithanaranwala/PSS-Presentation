@@ -52,8 +52,9 @@ export default function Slide08Ask({ isActive }: SlideProps) {
         initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.55, ease, delay: 0.82 }}>
         <h2 style={{
-          fontFamily: '"Anton", sans-serif',
-          fontSize: 100,
+          fontFamily: '"inter", sans-serif',
+          fontWeight: 600,
+          fontSize: 64,
           textTransform: 'uppercase',
           letterSpacing: '0.01em',
           color: '#F8FAFC',
