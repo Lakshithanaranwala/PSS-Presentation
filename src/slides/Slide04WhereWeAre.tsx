@@ -1,6 +1,5 @@
-import { useState, useEffect } from 'react'
-import { createPortal } from 'react-dom'
-import { motion, AnimatePresence, useReducedMotion } from 'motion/react'
+import { useRef } from 'react'
+import { motion, useReducedMotion } from 'motion/react'
 import { Eyebrow } from '../components/Eyebrow'
 import { Chip } from '../components/Chip'
 import { GlassCard } from '../components/GlassCard'
@@ -11,119 +10,11 @@ const ease = [0.22, 1, 0.36, 1] as const
 
 const PLACEHOLDER_BG = 'linear-gradient(145deg,#061008 0%,#0D2210 50%,#061008 100%)'
 
-// ── Play button ───────────────────────────────────────────────────────────
-function PlayBtn({ size, onClick }: { size: number; onClick: () => void }) {
-  return (
-    <motion.button
-      onClick={onClick}
-      animate={{ scale: [1, 1.07, 1] }}
-      transition={{ duration: 2.6, repeat: Infinity, ease: 'easeInOut', delay: 0.6 }}
-      whileHover={{ scale: 1.14 }}
-      whileTap={{ scale: 0.94 }}
-      style={{
-        position: 'absolute', inset: 0, margin: 'auto',
-        width: size, height: size, borderRadius: '50%',
-        background: 'rgba(10,13,11,0.82)',
-        border: '2px solid rgba(54,198,89,0.55)',
-        backdropFilter: 'blur(8px)',
-        display: 'flex', alignItems: 'center', justifyContent: 'center',
-        cursor: 'pointer', color: '#36C659', zIndex: 2,
-      }}
-    >
-      <svg viewBox="0 0 24 24" width={size * 0.38} height={size * 0.38} fill="currentColor">
-        <path d="M8 5v14l11-7z" />
-      </svg>
-    </motion.button>
-  )
-}
-
-// ── Video modal (portal, outside scaled stage) ────────────────────────────
-function VideoModal({ src, label, onClose }: { src: string; label: string; onClose: () => void }) {
-  const [err, setErr] = useState(false)
-  const noFile = !src || err
-
-  return createPortal(
-    <motion.div
-      key="s04-modal"
-      style={{
-        position: 'fixed', inset: 0, zIndex: 9999,
-        display: 'flex', alignItems: 'center', justifyContent: 'center',
-        flexDirection: 'column', gap: 20,
-        background: 'rgba(6,10,8,0.95)',
-      }}
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.22 }}
-      onClick={onClose}
-    >
-      <motion.div
-        initial={{ scale: 0.92, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
-        transition={{ duration: 0.28, ease }}
-        onClick={e => e.stopPropagation()}
-        style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14 }}
-      >
-        <span style={{
-          fontFamily: '"DM Sans",sans-serif', fontSize: 13, fontWeight: 600,
-          textTransform: 'uppercase', letterSpacing: '0.14em', color: '#7F90A3',
-        }}>
-          {label}
-        </span>
-
-        {noFile ? (
-          <div style={{
-            width: 800, height: 450, borderRadius: 20,
-            background: '#111614', border: '1px solid #1F2A24',
-            display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 14,
-          }}>
-            <span style={{ fontFamily: '"Anton",sans-serif', fontSize: 36, color: '#36C659', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-              Demo coming soon
-            </span>
-            <span style={{ fontFamily: '"DM Sans",sans-serif', fontSize: 16, color: '#7F90A3' }}>
-              Video file not yet available
-            </span>
-          </div>
-        ) : (
-          <video
-            src={src} autoPlay controls
-            style={{ width: 800, height: 450, borderRadius: 20, background: '#000' }}
-            onError={() => setErr(true)}
-          />
-        )}
-
-        <span style={{ fontFamily: '"DM Sans",sans-serif', fontSize: 12, color: '#7F90A3' }}>
-          Click outside or press Esc to close
-        </span>
-      </motion.div>
-    </motion.div>,
-    document.body,
-  )
-}
-
 // ── Slide ─────────────────────────────────────────────────────────────────
-export default function Slide04WhereWeAre({ isActive }: SlideProps) {
+export default function Slide04WhereWeAre({ isActive: _isActive }: SlideProps) {
   const shouldReduce = useReducedMotion()
-  const [modal, setModal] = useState<{ src: string; label: string } | null>(null)
-
-  // Close modal when navigating away
-  useEffect(() => { if (!isActive) setModal(null) }, [isActive])
-
-  // Pause deck keyboard + wheel while modal is open
-  useEffect(() => {
-    if (!modal) return
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setModal(null)
-      else e.stopImmediatePropagation()
-    }
-    const onWheel = (e: WheelEvent) => { e.preventDefault(); e.stopImmediatePropagation() }
-    window.addEventListener('keydown', onKey, { capture: true })
-    window.addEventListener('wheel', onWheel, { capture: true, passive: false } as AddEventListenerOptions)
-    return () => {
-      window.removeEventListener('keydown', onKey, true)
-      window.removeEventListener('wheel', onWheel, true)
-    }
-  }, [modal])
+  const laptopVideoRef = useRef<HTMLVideoElement>(null)
+  const phoneVideoRef = useRef<HTMLVideoElement>(null)
 
   return (
     <div style={{ position: 'absolute', inset: 0 }}>
@@ -131,11 +22,6 @@ export default function Slide04WhereWeAre({ isActive }: SlideProps) {
         @keyframes s04dot{0%,100%{opacity:1}50%{opacity:.3}}
         .s04dot{animation:s04dot 1.6s ease-in-out infinite}
       `}</style>
-
-      {/* Modal */}
-      <AnimatePresence>
-        {modal && <VideoModal src={modal.src} label={modal.label} onClose={() => setModal(null)} />}
-      </AnimatePresence>
 
       {/* ── Eyebrow + Headline ──────────────────────────────────────────── */}
       <motion.div style={{ position: 'absolute', left: 100, top: 82 }}
@@ -175,31 +61,28 @@ export default function Slide04WhereWeAre({ isActive }: SlideProps) {
           boxShadow: '0 24px 70px rgba(0,0,0,0.65)',
         }}>
           {/* 16:9 screen */}
-          <div style={{
-            background: '#000', borderRadius: 10, overflow: 'hidden',
-            aspectRatio: '16/9', position: 'relative',
-          }}>
-            {/* Placeholder */}
-            <div style={{ position: 'absolute', inset: 0, background: PLACEHOLDER_BG }}>
-              <svg style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', opacity: 0.05 }}>
-                <defs>
-                  <pattern id="s04g" width="60" height="60" patternUnits="userSpaceOnUse">
-                    <path d="M60 0L0 0 0 60" fill="none" stroke="#36C659" strokeWidth="0.5" />
-                  </pattern>
-                </defs>
-                <rect width="100%" height="100%" fill="url(#s04g)" />
-                <ellipse cx="50%" cy="50%" rx="38%" ry="40%" fill="none" stroke="#36C659" strokeWidth="0.5" />
-              </svg>
-            </div>
-            {/* Demo label */}
+          <div
+            style={{ background: '#000', borderRadius: 10, overflow: 'hidden', aspectRatio: '16/9', position: 'relative', cursor: 'pointer' }}
+            onMouseEnter={() => laptopVideoRef.current?.play()}
+            onMouseLeave={() => laptopVideoRef.current?.pause()}
+          >
+            <video
+              ref={laptopVideoRef}
+              src="/demo-web.mp4"
+              muted
+              loop
+              playsInline
+              preload="auto"
+              style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }}
+            />
+            {/* Demo label — stays on top of video */}
             <span style={{
-              position: 'absolute', top: 14, left: 14,
+              position: 'absolute', top: 14, left: 14, zIndex: 1,
               fontFamily: '"DM Sans",sans-serif', fontSize: 11, fontWeight: 600,
               textTransform: 'uppercase', letterSpacing: '0.12em', color: 'rgba(54,198,89,0.65)',
             }}>
               {slide04.webDemo.label}
             </span>
-            <PlayBtn size={80} onClick={() => setModal({ src: slide04.webDemo.src, label: slide04.webDemo.label })} />
           </div>
         </div>
         {/* Keyboard base strip */}
@@ -221,19 +104,29 @@ export default function Slide04WhereWeAre({ isActive }: SlideProps) {
           {/* Top notch */}
           <div style={{ width: 55, height: 7, background: '#1A221D', borderRadius: 4, margin: '0 auto 10px' }} />
           {/* Screen */}
-          <div style={{
-            background: '#000', borderRadius: 20, overflow: 'hidden',
-            aspectRatio: '9/19.5', position: 'relative',
-          }}>
+          <div
+            style={{ background: '#000', borderRadius: 20, overflow: 'hidden', aspectRatio: '9/19.5', position: 'relative', cursor: 'pointer' }}
+            onMouseEnter={() => phoneVideoRef.current?.play()}
+            onMouseLeave={() => phoneVideoRef.current?.pause()}
+          >
+            {/* Placeholder shown until mobile video is provided */}
             <div style={{ position: 'absolute', inset: 0, background: PLACEHOLDER_BG }} />
+            <video
+              ref={phoneVideoRef}
+              src=""
+              muted
+              loop
+              playsInline
+              preload="auto"
+              style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }}
+            />
             <span style={{
-              position: 'absolute', top: 10, left: 10,
+              position: 'absolute', top: 10, left: 10, zIndex: 1,
               fontFamily: '"DM Sans",sans-serif', fontSize: 8, fontWeight: 600,
               textTransform: 'uppercase', letterSpacing: '0.1em', color: 'rgba(54,198,89,0.65)',
             }}>
               {slide04.mobileDemo.label}
             </span>
-            <PlayBtn size={48} onClick={() => setModal({ src: slide04.mobileDemo.src, label: slide04.mobileDemo.label })} />
           </div>
           {/* Home indicator */}
           <div style={{ width: 48, height: 4, background: '#1A221D', borderRadius: 2, margin: '10px auto 0' }} />
