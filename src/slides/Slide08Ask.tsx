@@ -54,15 +54,15 @@ export default function Slide08Ask({ isActive }: SlideProps) {
         <h2 style={{
           fontFamily: '"inter", sans-serif',
           fontWeight: 600,
-          fontSize: 64,
+          fontSize: 48,
           textTransform: 'uppercase',
           letterSpacing: '0.01em',
           color: '#F8FAFC',
           margin: 0,
           lineHeight: 1.05,
         }}>
-          <div>{H1}</div>
-          <div>{H2}</div>
+          <div>{H1} {H2}</div>
+          
         </h2>
       </motion.div>
 
@@ -150,10 +150,10 @@ export default function Slide08Ask({ isActive }: SlideProps) {
               <div
                 className="text-gradient"
                 style={{
-                  fontFamily: '"Anton", sans-serif',
-                  fontSize: 54,
+                  fontFamily: '"inter", sans-serif',
+                  fontSize: 44,
                   textTransform: 'uppercase',
-                  letterSpacing: '0.01em',
+                  letterSpacing: '0.0em',
                   lineHeight: 1.0,
                 }}>
                 {m.date}

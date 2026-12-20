@@ -219,7 +219,7 @@ export const slides: AnySlide[] = [
       { sport: 'Band',     description: 'Drill and play books, music, travel' },
       { sport: 'Cheer',    description: 'Routines, squads, camps' },
     ],
-    roles: ['Administrators', 'Coaches', 'Athletes', 'Parents', 'Supporters'],
+    roles: ['Administrators', 'Coaches', 'Athletes', 'Parents', 'Recruiters'],
   },
 
   // ── 04 · Where We Are Today ────────────────────────────────────────────────
@@ -325,7 +325,7 @@ export const slides: AnySlide[] = [
       },
       {
         name: 'Coach Dave Eastham',
-        role: 'VP Sales',
+        role: 'Vice President',
         bio: 'Coach, Division I athlete and administrator focused on athlete performance.',
         photo: null, // TODO: replace with real photo path, e.g. '/team/dave-eastham.jpg'
         initials: 'CE',
@@ -372,7 +372,7 @@ export const slides: AnySlide[] = [
     bookMeetingHref: 'mailto:hello@powersourcesports.com', // TODO: replace with real booking link
     watchDemoLabel: 'Watch the demo',
     watchDemoSlide: 3, // 0-indexed → Slide04 "Where We Are Today"
-    contact: '[email] · [website]', // TODO: replace with real contact details
+    contact: 'contact@powersourcesports.com · powersourcesports.com', // TODO: replace with real contact details
   },
 ]
 

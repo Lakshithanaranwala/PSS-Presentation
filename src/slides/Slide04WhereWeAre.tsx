@@ -33,7 +33,7 @@ export default function Slide04WhereWeAre({ isActive: _isActive }: SlideProps) {
       <motion.h2
         style={{
           position: 'absolute', left: 100, top: 126,
-          fontFamily: '"inter",sans-serif', fontSize: 64, fontWeight: 600,
+          fontFamily: '"inter",sans-serif', fontSize: 48, fontWeight: 600,
           lineHeight: 1.15,
           textTransform: 'uppercase', letterSpacing: '0.01em',
           color: '#F8FAFC', margin: 0,
@@ -154,7 +154,7 @@ export default function Slide04WhereWeAre({ isActive: _isActive }: SlideProps) {
             </div>
 
             {/* Date */}
-            <div style={{ fontFamily: '"Anton",sans-serif', fontSize: 68, textTransform: 'uppercase', color: '#F8FAFC', lineHeight: 1.0, letterSpacing: '0.01em' }}>
+            <div style={{ fontFamily: '"inter",sans-serif', fontWeight: 800, fontSize: 68, textTransform: 'uppercase', color: '#F8FAFC', lineHeight: 1.0, letterSpacing: '0.01em' }}>
               {slide04.launchDate.toUpperCase()}
             </div>
 

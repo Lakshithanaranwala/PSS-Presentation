@@ -73,7 +73,7 @@ export default function Slide02Problem(_: SlideProps) {
           top: 140,
           fontFamily: '"inter", sans-serif',
           fontWeight: 600,
-          fontSize: 64,
+          fontSize: 48,
           textTransform: 'uppercase',
           letterSpacing: '0.01em',
           color: '#F8FAFC',
@@ -93,9 +93,9 @@ export default function Slide02Problem(_: SlideProps) {
         style={{
           position: 'absolute',
           left: 100,
-          top: 300,
+          top: 220,
           fontFamily: '"DM Sans", sans-serif',
-          fontSize: 22,
+          fontSize: 24,
           color: '#7F90A3',
           margin: 0,
         }}
@@ -140,7 +140,7 @@ export default function Slide02Problem(_: SlideProps) {
               }}
             >
               <div style={{ transform: 'scale(1.5)', transformOrigin: 'top left' }}>
-                <Chip dot className="bg-card">{chip}</Chip>
+                <Chip dot dotClassName="bg-red-500" className="bg-card">{chip}</Chip>
               </div>
             </motion.div>
           </motion.div>
@@ -170,8 +170,9 @@ export default function Slide02Problem(_: SlideProps) {
             <div
               className="text-gradient"
               style={{
-                fontFamily: '"Anton", sans-serif',
-                fontSize: 72,
+                fontFamily: '"inter", sans-serif',
+                fontWeight: 600,
+                fontSize: 64,
                 lineHeight: 1.0,
                 whiteSpace: 'nowrap',
               }}

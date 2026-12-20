@@ -3,12 +3,14 @@ import { clsx } from 'clsx'
 interface ChipProps {
   children: React.ReactNode
   className?: string
-  /** Show a small green dot before the label. */
+  /** Show a small dot before the label. */
   dot?: boolean
+  /** Tailwind bg class for the dot. Defaults to 'bg-green'. */
+  dotClassName?: string
 }
 
 /** Pill label — border, DM Sans, used for platforms, roles, and footnote chips. */
-export function Chip({ children, className, dot = false }: ChipProps) {
+export function Chip({ children, className, dot = false, dotClassName = 'bg-green' }: ChipProps) {
   return (
     <span
       className={clsx(
@@ -19,7 +21,7 @@ export function Chip({ children, className, dot = false }: ChipProps) {
       )}
     >
       {dot && (
-        <span className="inline-block w-[6px] h-[6px] rounded-full bg-green flex-shrink-0" />
+        <span className={clsx('inline-block w-[6px] h-[6px] rounded-full flex-shrink-0', dotClassName)} />
       )}
       {children}
     </span>

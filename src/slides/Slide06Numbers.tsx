@@ -47,7 +47,7 @@ function SpinBorder({ children }: { children: React.ReactNode }) {
         .s06border {
           opacity: 0;
           animation:
-            s06rotate 6s linear ${SPIN_DELAY}ms infinite,
+            s06rotate 6s linear ${SPIN_DELAY}ms 4 forwards,
             s06appear 0.6s ease-out ${SPIN_DELAY}ms forwards;
         }
       `}</style>
@@ -106,7 +106,7 @@ export default function Slide06Numbers({ isActive }: SlideProps) {
       <motion.h2
         style={{
           position: 'absolute', left: 160, top: 114,
-          fontFamily: '"inter",sans-serif', fontSize: 54, fontWeight: 600, lineHeight: 1.15,
+          fontFamily: '"inter",sans-serif', fontSize: 48, fontWeight: 600, lineHeight: 1.15,
           textTransform: 'uppercase', letterSpacing: '0.00em', color: '#F8FAFC', margin: 0,
         }}
         initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }}
@@ -125,7 +125,7 @@ export default function Slide06Numbers({ isActive }: SlideProps) {
           {/* Scenario label */}
           <div style={{
             fontFamily: '"DM Sans",sans-serif', fontSize: 16, fontWeight: 600,
-            textTransform: 'uppercase', letterSpacing: '0.16em', color: '#7F90A3',
+            textTransform: 'uppercase', letterSpacing: '0.16em', color: '#ffffffff',
             display: 'flex', alignItems: 'flex-end',
           }}>
             Scenario
@@ -146,14 +146,14 @@ export default function Slide06Numbers({ isActive }: SlideProps) {
                   transition: 'background 0.2s',
                 }}>
                 <div style={{
-                  fontFamily: '"Anton",sans-serif', fontSize: 20, textTransform: 'uppercase',
-                  letterSpacing: '0.03em', color: isHl ? '#36C659' : '#AAB8C8',
+                  fontFamily: '"inter",sans-serif', fontSize: 20, textTransform: 'uppercase',
+                  letterSpacing: '0.03em', color: isHl ? '#36C659' : '#ffffffff',
                   transition: 'color 0.2s',
                 }}>
                   {col}
                 </div>
                 <div style={{
-                  fontFamily: '"DM Sans",sans-serif', fontSize: 10, fontWeight: 600,
+                  fontFamily: '"DM Sans",sans-serif', fontSize: 0, fontWeight: 600,
                   textTransform: 'uppercase', letterSpacing: '0.12em',
                   color: isHl ? 'rgba(54,198,89,0.7)' : '#1F2A24',
                   marginTop: 2,
@@ -193,22 +193,21 @@ export default function Slide06Numbers({ isActive }: SlideProps) {
                 {/* Label + share chip */}
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
                   <span style={{
-                    fontFamily: '"Anton",sans-serif', fontSize: 24,
+                    fontFamily: '"inter",sans-serif', fontSize: 24,
                     textTransform: 'uppercase', letterSpacing: '0.03em',
                     color: isTarget ? '#F8FAFC' : '#AAB8C8',
                   }}>
                     {row.label}
+                    {row.share && (
+                      <span style={{
+                        fontSize: 24, fontWeight: 500,
+                        letterSpacing: '0.02em', color: '#7F90A3',
+                        marginLeft: 10, textTransform: 'none',
+                      }}>
+                        {row.share}
+                      </span>
+                    )}
                   </span>
-                  {row.share && (
-                    <Chip className={isTarget ? undefined : 'bg-card'}>
-                      {row.share} of orgs
-                    </Chip>
-                  )}
-                  {isTarget && (
-                    <span style={{ fontFamily: '"DM Sans",sans-serif', fontSize: 13, fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.12em', color: '#36C659' }}>
-                      ★ 5-year target
-                    </span>
-                  )}
                 </div>
 
                 {/* Values */}
@@ -252,7 +251,7 @@ export default function Slide06Numbers({ isActive }: SlideProps) {
           initial={{ opacity: 0 }} animate={{ opacity: 1 }}
           transition={{ duration: 0.4, delay: 1.5 }}>
           {slide06.notes.map(note => (
-            <Chip key={note} className="bg-card text-[12px]">
+            <Chip key={note} className="bg-card text-[24px]">
               {note}
             </Chip>
           ))}
@@ -261,7 +260,7 @@ export default function Slide06Numbers({ isActive }: SlideProps) {
         {/* Footnote */}
         <motion.p
           style={{
-            fontFamily: '"DM Sans",sans-serif', fontSize: 13, color: '#7F90A3',
+            fontFamily: '"DM Sans",sans-serif', fontSize: 24, color: '#7F90A3',
             margin: '14px 0 0', lineHeight: 1.5,
           }}
           initial={{ opacity: 0 }} animate={{ opacity: 1 }}

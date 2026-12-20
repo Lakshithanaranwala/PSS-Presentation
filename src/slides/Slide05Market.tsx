@@ -62,7 +62,7 @@ export default function Slide05Market(_: SlideProps) {
         transition={{ duration: 0.45, ease, delay: 0.75 }}>
         <Eyebrow className="text-center">{slide05.eyebrow}</Eyebrow>
         <h2 style={{
-          fontFamily: '"inter",sans-serif', fontSize: 64, textTransform: 'uppercase',
+          fontFamily: '"inter",sans-serif', fontSize: 48, textTransform: 'uppercase',
           fontWeight: 600, 
           letterSpacing: '0.00em', color: '#F8FAFC', margin: 0, lineHeight: 1.0,
         }}>
@@ -85,9 +85,9 @@ export default function Slide05Market(_: SlideProps) {
                 target={stats[0].value} prefix={stats[0].prefix} suffix={stats[0].suffix}
                 decimals={stats[0].decimals} active={active}
                 className="text-gradient"
-                style={{ fontFamily: '"Anton",sans-serif', fontSize: 100, lineHeight: 1, letterSpacing: '-0.01em' } as React.CSSProperties}
+                style={{ fontFamily: '"inter",sans-serif', fontSize: 100, lineHeight: 1, letterSpacing: '-0.01em' } as React.CSSProperties}
               />
-              <p style={{ fontFamily: '"DM Sans",sans-serif', fontSize: 17, color: '#AAB8C8', margin: 0, lineHeight: 1.5 }}>
+              <p style={{ fontFamily: '"DM Sans",sans-serif', fontSize: 24, color: '#ffffffff', margin: 0, lineHeight: 1.5 }}>
                 {stats[0].text}
               </p>
 
@@ -136,9 +136,9 @@ export default function Slide05Market(_: SlideProps) {
                 target={stats[1].value} suffix={stats[1].suffix}
                 decimals={stats[1].decimals} active={active}
                 className="text-gradient"
-                style={{ fontFamily: '"Anton",sans-serif', fontSize: 100, lineHeight: 1 } as React.CSSProperties}
+                style={{ fontFamily: '"inter",sans-serif', fontSize: 100, lineHeight: 1 } as React.CSSProperties}
               />
-              <p style={{ fontFamily: '"DM Sans",sans-serif', fontSize: 17, color: '#AAB8C8', margin: 0, lineHeight: 1.5 }}>
+              <p style={{ fontFamily: '"DM Sans",sans-serif', fontSize: 24, color: '#ffffffff', margin: 0, lineHeight: 1.5 }}>
                 {stats[1].text}
               </p>
 
@@ -189,24 +189,26 @@ export default function Slide05Market(_: SlideProps) {
                 target={stats[2].value} separator={stats[2].separator}
                 decimals={stats[2].decimals} active={active}
                 className="text-gradient"
-                style={{ fontFamily: '"Anton",sans-serif', fontSize: 100, lineHeight: 1 } as React.CSSProperties}
+                style={{ fontFamily: '"Inter",sans-serif', fontSize: 100, lineHeight: 1 } as React.CSSProperties}
               />
-              <p style={{ fontFamily: '"DM Sans",sans-serif', fontSize: 17, color: '#AAB8C8', margin: 0, lineHeight: 1.5 }}>
+              <p style={{ fontFamily: '"DM Sans",sans-serif', fontSize: 24, color: '#ffffffff', margin: 0, lineHeight: 1.5 }}>
                 {stats[2].text}
               </p>
 
               {/* US map */}
               <div style={{ marginTop: 'auto', paddingTop: 16 }}>
-                <svg viewBox="0 0 312 168" style={{ width: '100%', height: 'auto' }}>
-                  {/* Real USA SVG — inverted to white at low opacity on dark bg */}
-                  <image
-                    href="/usa-map.svg"
-                    width="312" height="168"
-                    style={{  opacity: 0.5 }}
-                  />
-                  {/* USA label */}
-                  
-                </svg>
+                <motion.img
+                  src="/usa-map.svg"
+                  alt="USA map"
+                  style={{
+                    width: '100%', height: 'auto', display: 'block',
+                    // Convert the gray fill (#646464) → PSS green (#36C659)
+                    
+                  }}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: active ? 0.85 : 0 }}
+                  transition={{ duration: 0.8, delay: active ? 0.2 : 0 }}
+                />
               </div>
             </div>
           </GlassCard>
@@ -216,9 +218,9 @@ export default function Slide05Market(_: SlideProps) {
       {/* ── Sources ──────────────────────────────────────────────────────── */}
       <motion.p
         style={{
-          position: 'absolute', left: 0, right: 0, bottom: 48,
+          position: 'absolute', left: 0, right: 0, bottom: 96,
           textAlign: 'center',
-          fontFamily: '"DM Sans",sans-serif', fontSize: 14, color: '#7F90A3', margin: 0,
+          fontFamily: '"DM Sans",sans-serif', fontSize: 24, color: '#c8cacbff', margin: 0,
         }}
         initial={{ opacity: 0 }} animate={{ opacity: 1 }}
         transition={{ duration: 0.4, delay: 1.4 }}
