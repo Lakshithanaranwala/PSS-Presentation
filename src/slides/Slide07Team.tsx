@@ -5,38 +5,30 @@ import type { SlideProps } from './types'
 
 const ease = [0.22, 1, 0.36, 1] as const
 
-// ── Single-person placeholder silhouette ──────────────────────────────────────
-function AvatarSingle() {
+// ── Single circular photo ──────────────────────────────────────────────────────
+function PhotoCircle({ src, size = 170 }: { src: string; size?: number }) {
   return (
-    <svg width="160" height="190" viewBox="0 0 160 190" fill="none">
-      {/* Head */}
-      <circle cx="80" cy="68" r="38" stroke="#36C659" strokeWidth="2.5" />
-      {/* Body */}
-      <path
-        d="M10 190 C10 148 42 124 80 124 C118 124 150 148 150 190"
-        stroke="#36C659" strokeWidth="2.5" strokeLinecap="round"
-      />
-    </svg>
+    <div style={{
+      width: size, height: size, borderRadius: '50%',
+      border: '3px solid #36C659',
+      overflow: 'hidden', flexShrink: 0,
+      boxShadow: '0 0 24px rgba(54,198,89,0.35)',
+    }}>
+      <img src={src} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+    </div>
   )
 }
 
-// ── Two-person placeholder silhouette (for DawsonDan) ─────────────────────────
-function AvatarDouble() {
+// ── Dual circular photo (DawsonDan — image is already pre-composed circles) ────
+function PhotoDouble({ src }: { src: string }) {
   return (
-    <svg width="210" height="190" viewBox="0 0 210 190" fill="none">
-      {/* Person 2 (back-right) */}
-      <circle cx="130" cy="62" r="34" stroke="#36C659" strokeWidth="2" strokeOpacity="0.55" />
-      <path
-        d="M68 190 C68 150 96 128 130 128 C164 128 192 150 192 190"
-        stroke="#36C659" strokeWidth="2" strokeLinecap="round" strokeOpacity="0.55"
-      />
-      {/* Person 1 (front-left) */}
-      <circle cx="82" cy="68" r="36" stroke="#36C659" strokeWidth="2.5" />
-      <path
-        d="M14 190 C14 149 44 126 82 126 C120 126 150 149 150 190"
-        stroke="#36C659" strokeWidth="2.5" strokeLinecap="round"
-      />
-    </svg>
+    <div style={{
+      width: 260, height: 170,
+      overflow: 'hidden', flexShrink: 0,
+      filter: 'drop-shadow(0 0 12px rgba(54,198,89,0.4))',
+    }}>
+      <img src={src} alt="" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
+    </div>
   )
 }
 
@@ -89,23 +81,26 @@ export default function Slide07Team(_: SlideProps) {
                 background: '#111614',
                 display: 'flex', flexDirection: 'column', width: '100%',
               }}>
-                {/* ── Photo / placeholder area ── */}
+                {/* ── Photo area ── */}
                 <div style={{
-                  height: 220,
+                  height: 240,
                   position: 'relative',
-                  display: 'flex', alignItems: 'flex-end', justifyContent: 'center',
+                  display: 'flex', alignItems: 'center', justifyContent: 'center',
                   overflow: 'hidden',
                   background: '#0D1610',
                 }}>
                   {/* Radial green glow */}
                   <div style={{
                     position: 'absolute', inset: 0,
-                    background: 'radial-gradient(ellipse at 50% 110%, rgba(54,198,89,0.28) 0%, rgba(54,198,89,0.08) 45%, transparent 70%)',
+                    background: 'radial-gradient(ellipse at 50% 110%, rgba(54,198,89,0.22) 0%, rgba(54,198,89,0.06) 55%, transparent 75%)',
                     pointerEvents: 'none',
                   }} />
-                  {/* Silhouette */}
-                  <div style={{ position: 'relative', marginBottom: -4 }}>
-                    {isDouble ? <AvatarDouble /> : <AvatarSingle />}
+                  {/* Photo */}
+                  <div style={{ position: 'relative' }}>
+                    {isDouble
+                      ? <PhotoDouble src={member.photo!} />
+                      : <PhotoCircle src={member.photo!} />
+                    }
                   </div>
                 </div>
 

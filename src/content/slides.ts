@@ -320,21 +320,21 @@ export const slides: AnySlide[] = [
         name: 'David Eddings',
         role: 'President & CEO',
         bio: 'USC alumnus. Parent, coach, athlete and visionary.',
-        photo: null, // TODO: replace with real photo path, e.g. '/team/david-eddings.jpg'
+        photo: '/team-david.png',
         initials: 'DE',
       },
       {
         name: 'Coach Dave Eastham',
         role: 'Vice President',
         bio: 'Coach, Division I athlete and administrator focused on athlete performance.',
-        photo: null, // TODO: replace with real photo path, e.g. '/team/dave-eastham.jpg'
+        photo: '/team-dave.png',
         initials: 'CE',
       },
       {
         name: 'DawsonDan LLC',
         role: 'CTO, technology partner',
         bio: 'Built the platform and runs technology, led by Shan & Dan.',
-        photo: null, // TODO: replace with real photo path, e.g. '/team/dawsondan.jpg'
+        photo: '/team-dawsondan.png',
         initials: 'DD',
       },
     ],
