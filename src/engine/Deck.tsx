@@ -23,8 +23,8 @@ type SlideComponent = React.ComponentType<SlideProps>
 
 const SLIDES: SlideComponent[] = [
   Slide01Title,
-  Slide02Problem,
   Slide07Team,
+  Slide02Problem,
   Slide03WhatWeDo,
   Slide04WhereWeAre,
   Slide05Market,
