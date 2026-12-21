@@ -353,7 +353,7 @@ export const slides: AnySlide[] = [
     bookMeetingHref: 'mailto:hello@powersourcesports.com', // TODO: replace with real booking link
     watchDemoLabel: 'Watch the demo',
     watchDemoSlide: 3, // 0-indexed → Slide04 "Where We Are Today"
-    contact: 'contact@powersourcesports.com · powersourcesports.com', // TODO: replace with real contact details
+    contact: 'invest@powersourcesports.com · powersourcesports.com', // TODO: replace with real contact details
   },
 ]
 
