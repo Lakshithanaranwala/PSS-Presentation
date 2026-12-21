@@ -343,26 +343,7 @@ export const slides: AnySlide[] = [
       '[One real 30-second story of the problem, in our own words]', // TODO: add real founder quote
   },
 
-  // ── 08 · The Ask ───────────────────────────────────────────────────────────
-  {
-    id: 8,
-    title: 'The Ask',
-    eyebrow: 'The Ask',
-    headline: 'Invest in the power behind it.',
-    headlineHighlight: 'power',
-    sub: 'To further development and operations.',
-    milestones: [
-      { date: 'January 15',        description: 'Web and mobile release' },
-      { date: 'Target: January 15', description: 'First 10 design partners' },
-      { date: 'March 1',           description: '40–320 paying customers' },
-    ],
-    raiseTitle: 'The raise',
-    raiseAmount: '[Amount]',       // TODO: add raise amount
-    raiseUseOfFunds: '[Use of funds]', // TODO: add use-of-funds breakdown
-    tagline: 'One account for the whole athletic department.',
-  },
-
-  // ── 09 · Closing ───────────────────────────────────────────────────────────
+  // ── 08 · Closing ───────────────────────────────────────────────────────────
   {
     id: 9,
     title: 'Closing',
@@ -386,7 +367,7 @@ export const slide04 = slides[3] as Slide04
 export const slide05 = slides[4] as Slide05
 export const slide06 = slides[5] as Slide06
 export const slide07 = slides[6] as Slide07
-export const slide08 = slides[7] as Slide08
-export const slide09 = slides[8] as Slide09
+export const slide08 = slides[7] as Slide09
+export const slide09 = slide08
 
 export const SLIDE_COUNT = slides.length // 9

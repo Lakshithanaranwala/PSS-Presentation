@@ -8,7 +8,6 @@ import Slide04WhereWeAre from '../slides/Slide04WhereWeAre'
 import Slide05Market from '../slides/Slide05Market'
 import Slide06Numbers from '../slides/Slide06Numbers'
 import Slide07Team from '../slides/Slide07Team'
-import Slide08Ask from '../slides/Slide08Ask'
 import Slide09Closing from '../slides/Slide09Closing'
 import type { SlideProps } from '../slides/types'
 import { DeckContext } from './DeckContext'
@@ -25,12 +24,11 @@ type SlideComponent = React.ComponentType<SlideProps>
 const SLIDES: SlideComponent[] = [
   Slide01Title,
   Slide02Problem,
+  Slide07Team,
   Slide03WhatWeDo,
   Slide04WhereWeAre,
   Slide05Market,
   Slide06Numbers,
-  Slide07Team,
-  Slide08Ask,
   Slide09Closing,
 ]
 

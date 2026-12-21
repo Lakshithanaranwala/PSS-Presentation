@@ -34,30 +34,112 @@ const ROW_VALUES = [
 const COLS = '290px repeat(3, 1fr)'
 const ROW_H = 148
 
-// ── Rotating gradient border for Target row ───────────────────────────────
+// ── SVG border draw animation for Target row ──────────────────────────────
 // Delay: last row activates at 850+360ms, count-up lasts 1200ms → ~2410ms total
 const SPIN_DELAY = 2410
 
+// Border dimensions (1920px stage − 2×160px margins = 1600px wide; ROW_H+3 tall)
+const BW = 1600
+const BH = ROW_H + 3   // 151
+const BR = 20           // border-radius
+const BSW = 1.5         // stroke-width
+const BO = BSW / 2      // path inset (half stroke keeps line inside)
+const PERIM = Math.round(
+  2 * (BW - 2 * BR) + 2 * (BH - 2 * BR) + 2 * Math.PI * BR
+) // ≈ 3468
+const SPARK_LEN = 30
+
+// Rounded-rect path, top-left → clockwise
+const BORDER_PATH = [
+  `M ${BR},${BO}`,
+  `L ${BW - BR},${BO}`,
+  `Q ${BW - BO},${BO} ${BW - BO},${BR}`,
+  `L ${BW - BO},${BH - BR}`,
+  `Q ${BW - BO},${BH - BO} ${BW - BR},${BH - BO}`,
+  `L ${BR},${BH - BO}`,
+  `Q ${BO},${BH - BO} ${BO},${BH - BR}`,
+  `L ${BO},${BR}`,
+  `Q ${BO},${BO} ${BR},${BO}`,
+  'Z',
+].join(' ')
+
 function SpinBorder({ children }: { children: React.ReactNode }) {
   return (
-    <div style={{ position: 'relative', borderRadius: 20, padding: 1.5, overflow: 'hidden' }}>
+    <div style={{ position: 'relative', borderRadius: BR }}>
       <style>{`
-        @keyframes s06rotate { from { transform: rotate(315deg); } to { transform: rotate(675deg); } }
-        @keyframes s06appear { from { opacity: 0; } to { opacity: 1; } }
-        .s06border {
+        @keyframes s06draw {
+          from { stroke-dashoffset: ${PERIM}; }
+          to   { stroke-dashoffset: 0; }
+        }
+        @keyframes s06sparkmove {
+          from { stroke-dashoffset: 0; }
+          to   { stroke-dashoffset: -${PERIM}; }
+        }
+        @keyframes s06sparkfade { to { opacity: 0; } }
+        @keyframes s06on        { to { opacity: 1; } }
+
+        .s06-border {
           opacity: 0;
+          stroke-dasharray: ${PERIM};
+          stroke-dashoffset: ${PERIM};
           animation:
-            s06rotate 6s linear ${SPIN_DELAY}ms 4 forwards,
-            s06appear 0.6s ease-out ${SPIN_DELAY}ms forwards;
+            s06on   0.05s linear ${SPIN_DELAY}ms        1 forwards,
+            s06draw 6s    linear ${SPIN_DELAY}ms        1 forwards;
+        }
+        .s06-spark {
+          opacity: 0;
+          stroke-dasharray: ${SPARK_LEN} ${PERIM + SPARK_LEN};
+          animation:
+            s06on        0.05s linear ${SPIN_DELAY}ms        1 forwards,
+            s06sparkmove 6s    linear ${SPIN_DELAY}ms        1 forwards,
+            s06sparkfade 0.4s  linear ${SPIN_DELAY + 5600}ms 1 forwards;
         }
       `}</style>
-      {/* Spinning conic gradient — hidden until count-up finishes */}
-      <div className="s06border" style={{
-        position: 'absolute', inset: -100,
-        background: 'conic-gradient(from 0deg,#36C659 0%,#C9D944 25%,#36C659 50%,#C9D944 75%,#36C659 100%)',
-      }} />
-      {/* Inner content on top */}
-      <div style={{ position: 'relative', borderRadius: 19, background: '#111614' }}>
+
+      {/* SVG draws the border progressively */}
+      <svg
+        viewBox={`0 0 ${BW} ${BH}`}
+        width={BW}
+        height={BH}
+        style={{
+          position: 'absolute', top: 0, left: 0,
+          pointerEvents: 'none', overflow: 'visible', zIndex: 10,
+        }}
+      >
+        <defs>
+          <linearGradient id="s06grad" x1="0" y1="0" x2={BW} y2={BH} gradientUnits="userSpaceOnUse">
+            <stop offset="0%"   stopColor="#36C659" />
+            <stop offset="38%"  stopColor="#C9D944" />
+            <stop offset="65%"  stopColor="#36C659" />
+            <stop offset="100%" stopColor="#C9D944" />
+          </linearGradient>
+        </defs>
+
+        {/* Main border — drawn from top-left clockwise */}
+        <path
+          d={BORDER_PATH}
+          fill="none"
+          stroke="url(#s06grad)"
+          strokeWidth={BSW}
+          className="s06-border"
+        />
+
+        {/* 30px leading spark */}
+        <path
+          d={BORDER_PATH}
+          fill="none"
+          stroke="#C9D944"
+          strokeWidth={3}
+          strokeLinecap="round"
+          className="s06-spark"
+          style={{
+            filter: 'drop-shadow(0 0 5px #C9D944) drop-shadow(0 0 12px #36C659)',
+          } as React.CSSProperties}
+        />
+      </svg>
+
+      {/* Inner content */}
+      <div style={{ background: '#111614', borderRadius: BR - 1, margin: BSW }}>
         {children}
       </div>
     </div>
@@ -225,7 +307,8 @@ export default function Slide06Numbers({ isActive }: SlideProps) {
                         active={rowActive[ri]} duration={1200}
                         className={isTarget ? 'text-gradient' : undefined}
                         style={{
-                          fontFamily: '"Anton",sans-serif',
+                          fontFamily: '"interß",sans-serif',
+                          fontWeight: 800,
                           fontSize: isTarget ? 42 : 34,
                           letterSpacing: '-0.01em',
                           color: isTarget ? undefined : (isColHl ? '#F8FAFC' : '#AAB8C8'),
