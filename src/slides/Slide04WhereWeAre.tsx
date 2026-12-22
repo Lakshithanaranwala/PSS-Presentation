@@ -125,7 +125,7 @@ export default function Slide04WhereWeAre({ isActive: _isActive }: SlideProps) {
               fontFamily: '"DM Sans",sans-serif', fontSize: 8, fontWeight: 600,
               textTransform: 'uppercase', letterSpacing: '0.1em', color: 'rgba(54,198,89,0.65)',
             }}>
-              {slide04.mobileDemo.label}
+              
             </span>
           </div>
           {/* Home indicator */}
