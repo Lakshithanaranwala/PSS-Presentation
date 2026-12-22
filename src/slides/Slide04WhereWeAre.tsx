@@ -113,7 +113,7 @@ export default function Slide04WhereWeAre({ isActive: _isActive }: SlideProps) {
             <div style={{ position: 'absolute', inset: 0, background: PLACEHOLDER_BG }} />
             <video
               ref={phoneVideoRef}
-              src=""
+              src="/mobile demo.mp4"
               muted
               loop
               playsInline

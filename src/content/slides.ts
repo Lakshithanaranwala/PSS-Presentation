@@ -229,13 +229,13 @@ export const slides: AnySlide[] = [
     eyebrow: 'Where We Are Today',
     headline: 'Built, and working on web and mobile.',
     webDemo: {
-      label: 'Web demo · 25 sec',
-      src: '/videos/web-demo.mp4',    // TODO: add real video file to /public/videos/
+      label: 'Web demo',
+      src: '/Demo web 2.mp4',
       poster: '/videos/web-poster.jpg', // TODO: add real poster image
     },
     mobileDemo: {
       label: 'Mobile demo',
-      src: '/videos/mobile-demo.mp4',    // TODO: add real video file to /public/videos/
+      src: '/mobile demo.mp4',
       poster: '/videos/mobile-poster.jpg', // TODO: add real poster image
     },
     launchDate: 'January 15',
